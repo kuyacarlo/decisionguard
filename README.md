@@ -28,12 +28,9 @@ A Decision Ledger for every Jira issue: which standing decisions (ADRs in Conflu
 
 <img src="assets/demo/panel-flagged.png" alt="Decision Ledger flagging MOBL-59 against ADR-001" width="720" />
 
-**Decision Ledger flags `MOBL-59` vs `ADR-001`**
-
 | | |
 |---|---|
 | ![](assets/demo/panel-clean.png) | ![](assets/demo/rovo-agent.png) |
-| **Clean issue — green `Supports`** | **Decision Archaeologist in Rovo Chat** |
 
 <br/>
 <sub>Live on <code>one-atlas-wywx.atlassian.net</code> — narrated demo video: YouTube link coming soon.</sub>
