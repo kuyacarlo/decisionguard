@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo-full.svg" alt="DecisionGuard Logo" width="120" />
+<img src="assets/decisionguard-lockup-light.png" alt="DecisionGuard Logo" width="300" />
 
 # DecisionGuard
 
