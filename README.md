@@ -24,18 +24,15 @@ A Decision Ledger for every Jira issue: which standing decisions (ADRs in Conflu
 
 ## Demo
 
-<div align="center">
+**Flagged — `MOBL-59` contradicts `ADR-001`** (stateless JWTs vs. auditability)
 
-<img src="assets/demo/panel-flagged.png" alt="Decision Ledger flagging MOBL-59 against ADR-001" width="720" />
+<img src="assets/demo/panel-flagged.png" alt="Decision Ledger flagging MOBL-59 against ADR-001" width="900" />
 
-| | |
+| **Clean — `MOBL-58` aligned with the standing decision** | **Rovo agent — `Decision Archaeologist` cites `ADR-001` + sources** |
 |---|---|
 | ![](assets/demo/panel-clean.png) | ![](assets/demo/rovo-agent.png) |
 
-<br/>
 <sub>Live on <code>one-atlas-wywx.atlassian.net</code> — narrated demo video: YouTube link coming soon.</sub>
-
-</div>
 
 ---
 
