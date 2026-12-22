@@ -1,0 +1,37 @@
+{
+  "mobl59": {
+    "createdTaskKey": "MOBL-71",
+    "rovo": {
+      "ready": false,
+      "timedOut": true,
+      "tailLen": 1288,
+      "snippet": ""
+    },
+    "hasDevBadge": true,
+    "video": "/home/kaoru/projects/codegeist-2026/projects/decisionguard/demo/pipeline/_tmp/part1-v8-zoom.webm",
+    "marks": {
+      "coldOpenStart": 11.93,
+      "coldOpenEnd": 14.93,
+      "ledgerSettled": 16.34,
+      "ledgerHoldEnd": 20.14,
+      "approveClick": 20.38,
+      "toastVisible": 22.3,
+      "toastHoldEnd": 25.71,
+      "askClick": 25.86,
+      "rovoOpened": 28.17,
+      "rovoAnswerDone": 79.11,
+      "rovoHoldStart": 80.12,
+      "rovoHoldEnd": 85.12
+    }
+  },
+  "mobl58": {
+    "hasSupports": true,
+    "hasTwg": true,
+    "panelText": "Skip to\nGlobal navigation\nSidebar\nMain content\nExpand sidebar\nSwitch apps and sites\nJira\nPress enter to navigate to advanced search with your text query\nConnect apps\nCreate\nAsk Rovo\nOver 9 Notifications\n9+\nHelp\nSettings\nsjc.31245@gmail.com\nSpaces\nMobile Dev\nAdd parent\nMOBL-58\nAuth: rotate opaque server-side sessions per ADR-001\nAdd or create work related to this Task\nView app actions\nSummarize wor",
+    "video": "/home/kaoru/projects/codegeist-2026/projects/decisionguard/demo/pipeline/_tmp/part2-v8-zoom.webm",
+    "marks": {
+      "cleanStart": 13.23,
+      "cleanEnd": 17.04
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "t0": 1797343172248,
+ "collapsedAt": 19.433,
+ "beats": [
+  {
+   "label": "1 · This ticket proposes stateless JWT tokens",
+   "box": {
+    "x": 36,
+    "y": 118,
+    "width": 707.828125,
+    "height": 28
+   },
+   "t0": 20.513,
+   "t1": 22.014
+  },
+  {
+   "label": "2 · DecisionGuard checks it against standing decisions",
+   "box": {
+    "x": 36,
+    "y": 396.953125,
+    "width": 163.171875,
+    "height": 22
+   },
+   "t0": 23.5,
+   "t1": 23.5
+  },
+  {
+   "label": "3 · Flagged: contradicts ADR-001",
+   "box": {
+    "x": 92,
+    "y": 439.953125,
+    "width": 780,
+    "height": 20
+   },
+   "t0": 24.403,
+   "t1": 25.906
+  },
+  {
+   "label": "4 · Evidence: the ADR + this issue",
+   "box": {
+    "x": 60,
+    "y": 547.953125,
+    "width": 328.234375,
+    "height": 20
+   },
+   "t0": 25.919,
+   "t1": 28.307
+  },
+  {
+   "label": "5 · Approve & create review task",
+   "box": {
+    "x": 104,
+    "y": 473.953125,
+    "width": 195.46875,
+    "height": 20
+   },
+   "t0": 28.31,
+   "t1": 31.013
+  },
+  {
+   "label": "6 · Review task created in Jira",
+   "box": {
+    "x": 352.71875,
+    "y": 62,
+    "width": 53.71875,
+    "height": 20
+   },
+   "t0": 33.29,
+   "t1": 35.497
+  }
+ ]
+}
