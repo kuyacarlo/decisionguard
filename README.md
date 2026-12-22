@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/decisionguard-lockup-light.png" alt="DecisionGuard Logo" width="300" />
+<img src="assets/decisionguard-logo-light.png" alt="DecisionGuard Logo" width="360" />
 
 # DecisionGuard
 
@@ -26,12 +26,10 @@ A Decision Ledger for every Jira issue: which standing decisions (ADRs in Conflu
 
 <div align="center">
 
-| | |
-|---|---|
-| ![](assets/gallery/02-panel-flagged.png) | ![](assets/gallery/03-panel-clean.png) |
-| **Decision Ledger flags a contradiction** vs `ADR-001` | **Clean issue shows green `Supports`** with citations |
-| ![](assets/gallery/04-rovo-agent.png) | ![](assets/gallery/05-architecture.png) |
-| **Rovo agent answers "why was this decided?"** | **Architecture overview** |
+| | | |
+|---|---|---|
+| ![](assets/demo/panel-flagged.png) | ![](assets/demo/panel-clean.png) | ![](assets/demo/rovo-agent.png) |
+| **Decision Ledger flags `MOBL-59` vs `ADR-001`** | **Clean issue — green `Supports`** | **Decision Archaeologist in Rovo Chat** |
 
 <br/>
 <sub>Live on <code>one-atlas-wywx.atlassian.net</code> — narrated demo video: YouTube link coming soon.</sub>
