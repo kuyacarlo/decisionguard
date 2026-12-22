@@ -13,7 +13,7 @@ modules:
         function: resolver
       render: native
       title: Decision Ledger
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      icon: https://raw.githubusercontent.com/kuyacarlo/decisionguard/main/assets/logo.svg
   action:
     - key: get-decision-context
       name: Get decision context
