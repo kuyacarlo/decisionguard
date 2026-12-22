@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2333"/>
+      <stop offset="1" stop-color="#0d0e12"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,8) scale(1.9375)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#2a3140" stroke-width="2"/>
+    <path d="M20 33 L28.5 41.5 L45 23" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="140" y="72" font-family="Inter, 'Liberation Sans', Arial, sans-serif" font-size="52" font-weight="800" fill="#eef1f6">Decision<tspan fill="#fbbf24">Guard</tspan></text>
+  <text x="142" y="112" font-family="Inter, 'Liberation Sans', Arial, sans-serif" font-size="24" fill="#8b93a3">Decisions, enforced.</text>
+</svg>

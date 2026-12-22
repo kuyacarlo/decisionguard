@@ -63,6 +63,12 @@ Same Forge functions back the panel, the agent, and the MCP tools — no duplica
 ## Key platform gotchas (verified — see FORGE-VERIFY.md for sources)
 
 - TWG: Forge-only, Jira/Confluence installs, org-admin consent, Relay cursor pagination (`first`/`after`, default ~25), curated field-name queries only (no raw Cypher), ~128 calls/20s rate limit, missing scopes → silent empty results, per-object `read:graph:*` scopes.
+- **TWG verified live 2026-12-07** (probe of `/gateway/api/graphql/twg` on the demo site — details in `BUILD-STATUS.md`):
+  - `operationName` is REQUIRED, shaped `[company]_[operation]` (company ≥3 chars, operation ≥4) AND must equal the operation name inside the query document (`query decisionguard_pageowners(...)`) — mismatch → "Unknown operation".
+  - `X-Query-Context` header required: `ari:cloud:jira::site/{cloudId}` (any product prefix accepted).
+  - Entity ARIs embed cloudId in the product segment: `ari:cloud:confluence:{cloudId}:page/{pageId}`, `ari:cloud:jira:{cloudId}:issue/{issueId}`.
+  - `AtlassianUser` fields: `accountId`, `name` (`displayName` does NOT exist). `ExternalPullRequest`: `id title url status`. `AtlassianGoal`: `name description`. `Goal` type does not exist.
+  - Confirmed working queries: `confluencePageOwners`, `confluencePageContributors`, `jiraWorkItemLinkedExternalPullRequests`, `jiraWorkItemGoals` (latter two return empty on unlinked issues — normal).
 - `rovo:action` modules are declared as `action:` (not `rovo:action:`); verbs GET/CREATE/UPDATE/DELETE/TRIGGER; automation agents get GET only; 5 MB documented but ~1 MB practical in Rovo chat; 55s runtime cap.
 - `rovo:mcp`: one per app, ≤50 tools, external endpoint `https://mcp.atlassian.com/forge/v1/{appId}`, admin opt-in toggle required.
 - `rovo:skill`: Preview; declare via `skills:` on rovo:agent; reported scoping bug (exposes all app actions) UNRESOLVED — test explicitly, keep action list minimal.

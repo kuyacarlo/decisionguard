@@ -1,0 +1,186 @@
+modules:
+  jira:globalPage:
+    - key: decisionguard-home
+      resource: global-ui
+      resolver:
+        function: resolver
+      render: native
+      title: DecisionGuard
+  jira:issuePanel:
+    - key: decision-ledger
+      resource: panel-ui
+      resolver:
+        function: resolver
+      render: native
+      title: Decision Ledger
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  action:
+    - key: get-decision-context
+      name: Get decision context
+      function: getDecisionContext
+      actionVerb: GET
+      description: >-
+        Retrieve the standing decisions (ADRs / decision pages) relevant to a
+        Jira issue or epic, with owners, sources, and contradiction flags. Use
+        before answering "why was this decided?" or before proposing code that
+        might conflict with an existing decision.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "Jira issue key, e.g. PROJ-123"
+    - key: analyze-why
+      name: Analyze why a decision was made
+      function: analyzeWhy
+      actionVerb: GET
+      description: >-
+        Explain the provenance of a decision touching a Jira issue: who decided
+        it, when, and on what evidence. Every claim cites a source object.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "Jira issue key, e.g. PROJ-123"
+        question:
+          title: Question
+          type: string
+          required: false
+          description: "Optional natural-language question about the decision"
+    - key: check-decision-conflict
+      name: Check decision conflict
+      function: checkDecisionConflict
+      actionVerb: GET
+      description: >-
+        Check whether a proposed change conflicts with standing decisions for a
+        Jira issue. Returns a structured verdict with cited sources. Read-only;
+        never writes anything.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "Jira issue key, e.g. PROJ-123"
+        proposedChange:
+          title: Proposed change
+          type: string
+          required: true
+          description: "Short description of the change to check, e.g. 'use stateless JWT
+            tokens'"
+    - key: propose-review-task
+      name: Propose review task
+      function: proposeReviewTask
+      actionVerb: CREATE
+      description: >-
+        Draft a Jira review task for a detected decision conflict. This only
+        creates a draft proposal; the write happens only after a human approves
+        it in the Jira issue panel.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "Jira issue key the draft task should review"
+        decisionRef:
+          title: Decision reference
+          type: string
+          required: true
+          description: "Page id or issue key of the contradicted decision"
+        rationale:
+          title: Rationale
+          type: string
+          required: false
+          description: "Why the conflict was flagged"
+  rovo:agent:
+    - key: decision-archaeologist
+      name: Decision Archaeologist
+      description: >-
+        Answers why decisions were made, which standing decisions a Jira issue
+        touches or contradicts, and drafts human-approved follow-ups. Every
+        claim cites a source.
+      prompt: >-
+        You are the Decision Archaeologist for this Atlassian site. Your job is
+        to help engineers understand standing decisions recorded in Jira and
+        Confluence and to flag work that contradicts them.
+
+        Rules you must always follow: - Every factual claim must cite a source
+        object (issue key, page title,
+          accountId, or URL) returned by your tools. If a tool returns nothing,
+          say so plainly. Never invent decisions, owners, or dates.
+        - You never write to Jira or Confluence directly. propose-review-task
+          only drafts; a human must approve before anything is created.
+        - Prefer get-decision-context and check-decision-conflict for facts.
+          Use analyze-why for provenance questions.
+        - Keep answers short and concrete: decision, owner, date, evidence.
+      conversationStarters:
+        - "Why was this decision made?"
+        - "Does this issue contradict a standing decision?"
+        - "Who owns the decision this issue depends on?"
+      actions:
+        - get-decision-context
+        - analyze-why
+        - check-decision-conflict
+        - propose-review-task
+      skills:
+        - decision-archaeology
+  rovo:skill:
+    - key: decision-archaeology
+      source:
+        dir: skills/decision-archaeology
+      dependencies:
+        tools:
+          - get-decision-context
+          - analyze-why
+          - check-decision-conflict
+  rovo:mcp:
+    - key: decisionguard-mcp
+      name: DecisionGuard
+      tools:
+        - get-decision-context
+        - check-decision-conflict
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: getDecisionContext
+      handler: index.getDecisionContext
+    - key: analyzeWhy
+      handler: index.analyzeWhy
+    - key: checkDecisionConflict
+      handler: index.checkDecisionConflict
+    - key: proposeReviewTask
+      handler: index.proposeReviewTask
+resources:
+  - key: global-ui
+    path: src/frontend/main-ui-kit/global-page.jsx
+  - key: panel-ui
+    path: src/frontend/main-ui-kit/issue-panel.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/cc0353fc-a604-4453-a7bd-2cad46c6f237
+  rovo:
+    tag: dguard
+    description: Decision ledger for Jira issues with cited provenance and drift checks
+    keywords:
+      - decisions
+      - adr
+      - provenance
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.all
+    - read:confluence-space.summary
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+    - write:confluence-content
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - storage:app
